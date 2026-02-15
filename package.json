@@ -7,8 +7,9 @@
     "build": "tsc",
     "start": "npm run build && electron .",
     "dev": "tsc && electron . --dev",
-    "pack": "electron-builder --dir",
-    "dist": "electron-builder"
+    "pack": "npm run build && electron-builder --dir",
+    "dist": "npm run build && electron-builder",
+    "dist:mac": "npm run build && electron-builder --mac"
   },
   "keywords": [
     "openclaw",
@@ -33,31 +34,41 @@
   "build": {
     "appId": "com.openclaw.desktop",
     "productName": "OpenClaw",
+    "directories": {
+      "output": "dist-installer"
+    },
+    "files": [
+      "dist/**/*",
+      "src/setup/**/*",
+      "node_modules/**/*",
+      "package.json"
+    ],
     "mac": {
       "category": "public.app-category.productivity",
       "icon": "assets/icon.png",
       "target": [
-        "dmg",
-        "zip"
+        "dmg"
       ]
     },
     "dmg": {
+      "title": "Install OpenClaw",
+      "icon": "assets/icon.png",
+      "window": {
+        "width": 540,
+        "height": 380
+      },
       "contents": [
         {
-          "x": 130,
+          "x": 144,
           "y": 220
         },
         {
-          "x": 410,
+          "x": 396,
           "y": 220,
           "type": "link",
           "path": "/Applications"
         }
       ]
-    },
-    "files": [
-      "dist/**/*",
-      "assets/**/*"
-    ]
+    }
   }
 }

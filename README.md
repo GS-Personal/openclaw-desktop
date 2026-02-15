@@ -51,6 +51,50 @@ The app runs as a menu bar application with no visible window, managing the Open
 - WhatsApp Web.js integration (replace placeholder QR)
 - Auto-update mechanism
 
+## Installation (For End Users)
+
+### Prerequisites
+**Important:** OpenClaw CLI must be installed first.
+
+```bash
+npm install -g openclaw
+```
+
+### Install OpenClaw Desktop
+
+1. **Download** `OpenClaw-1.0.0.dmg` from [GitHub Releases](https://github.com/gauravsinghal1/openclaw-desktop/releases)
+
+2. **Open** the .dmg file
+
+3. **Drag** OpenClaw to the Applications folder
+
+4. **Launch** OpenClaw from Applications
+
+   **Note:** Since the app is unsigned, macOS will show a security warning:
+   - Right-click the app → Click "Open"
+   - Click "Open" again in the dialog
+   - This only needs to be done once
+
+5. **Setup Wizard** will appear automatically:
+   - Choose WhatsApp or Telegram
+   - Scan QR code or enter bot token
+   - Enter your Anthropic API key
+   - Click Finish
+
+6. **Done!** OpenClaw will start and you'll see the 🥒 icon in your menu bar.
+
+### Using the App
+
+- **Menu bar icon (🥒):** Click to see status and options
+- **Status colors:**
+  - 🟢 Green = Connected and running
+  - 🟡 Yellow = Starting up
+  - 🔴 Red = Error occurred
+  - ⚪ White = Stopped
+- **View Logs:** See gateway output and errors
+- **Restart Gateway:** Restart the OpenClaw process
+- **Quit:** Completely close the app
+
 ## Development
 
 ### Prerequisites

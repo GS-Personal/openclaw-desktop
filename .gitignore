@@ -9,6 +9,7 @@ pnpm-debug.log*
 dist/
 build/
 out/
+dist-installer/
 
 # OS files
 .DS_Store
