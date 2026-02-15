@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpenClaw Setup</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wizard-container">
+    <!-- Screen 1: Choose Channel -->
+    <div id="screen-1" class="screen active">
+      <div class="screen-content">
+        <div class="logo">🥒</div>
+        <h1>Welcome to OpenClaw</h1>
+        <p class="subtitle">Choose how to chat with your AI assistant</p>
+        
+        <div class="channel-options">
+          <label class="radio-card">
+            <input type="radio" name="channel" value="whatsapp" checked>
+            <div class="card-content">
+              <div class="card-icon">💬</div>
+              <div class="card-title">WhatsApp</div>
+              <div class="card-badge">Recommended</div>
+            </div>
+          </label>
+          
+          <label class="radio-card">
+            <input type="radio" name="channel" value="telegram">
+            <div class="card-content">
+              <div class="card-icon">✈️</div>
+              <div class="card-title">Telegram</div>
+            </div>
+          </label>
+        </div>
+        
+        <div class="button-row">
+          <button class="btn btn-primary" onclick="nextScreen(2)">Continue</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Screen 2A: WhatsApp Setup -->
+    <div id="screen-2a" class="screen">
+      <div class="screen-content">
+        <h1>Scan QR Code</h1>
+        <p class="subtitle">Connect your WhatsApp account</p>
+        
+        <div class="qr-container">
+          <div id="qr-code" class="qr-placeholder">
+            <div class="spinner"></div>
+            <p>Generating QR code...</p>
+          </div>
+        </div>
+        
+        <div class="instructions">
+          <ol>
+            <li>Open <strong>WhatsApp</strong> on your phone</li>
+            <li>Go to <strong>Settings → Linked Devices</strong></li>
+            <li>Tap <strong>Link a Device</strong></li>
+            <li>Scan this QR code</li>
+          </ol>
+        </div>
+        
+        <div id="whatsapp-status" class="status-text">Waiting for scan...</div>
+        
+        <div class="button-row">
+          <button class="btn btn-secondary" onclick="prevScreen(1)">Back</button>
+          <button class="btn btn-primary" onclick="nextScreen(3)">Continue</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Screen 2B: Telegram Setup -->
+    <div id="screen-2b" class="screen">
+      <div class="screen-content">
+        <h1>Connect Telegram Bot</h1>
+        <p class="subtitle">Create and link your bot</p>
+        
+        <div class="instructions">
+          <ol>
+            <li>Open <strong>@BotFather</strong> in Telegram</li>
+            <li>Send <code>/newbot</code> to create a bot</li>
+            <li>Follow prompts to name your bot</li>
+            <li>Copy the bot token below</li>
+          </ol>
+        </div>
+        
+        <div class="form-group">
+          <label for="telegram-token">Bot Token</label>
+          <input 
+            type="text" 
+            id="telegram-token" 
+            class="input-field" 
+            placeholder="123456789:ABCdefGHIjklMNOpqrsTUVwxyz"
+            oninput="validateTelegramToken()"
+          >
+          <div id="telegram-token-error" class="error-message"></div>
+        </div>
+        
+        <div class="info-box">
+          <strong>💡 Tip:</strong> Your bot token should look like <code>123456789:ABCdef...</code>
+        </div>
+        
+        <div class="button-row">
+          <button class="btn btn-secondary" onclick="prevScreen(1)">Back</button>
+          <button class="btn btn-primary" id="telegram-continue" onclick="nextScreen(3)" disabled>Continue</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Screen 3: AI Provider -->
+    <div id="screen-3" class="screen">
+      <div class="screen-content">
+        <h1>Connect AI Provider</h1>
+        <p class="subtitle">Enter your Anthropic API key</p>
+        
+        <div class="form-group">
+          <label for="anthropic-key">Anthropic API Key</label>
+          <input 
+            type="password" 
+            id="anthropic-key" 
+            class="input-field" 
+            placeholder="sk-ant-api03-..."
+            oninput="validateAnthropicKey()"
+          >
+          <div id="anthropic-key-error" class="error-message"></div>
+          <a href="https://console.anthropic.com" target="_blank" class="link">
+            Get your API key at console.anthropic.com →
+          </a>
+        </div>
+        
+        <div class="form-group">
+          <label for="model-select">Model</label>
+          <select id="model-select" class="input-field">
+            <option value="claude-sonnet-4-5">Claude Sonnet 4.5 (Recommended)</option>
+            <option value="claude-haiku-4">Claude Haiku 4 (Faster)</option>
+            <option value="claude-opus-4-6">Claude Opus 4.6 (Most Capable)</option>
+          </select>
+        </div>
+        
+        <div class="info-box">
+          <strong>🔒 Security:</strong> Your API key is stored locally and never shared.
+        </div>
+        
+        <div class="button-row">
+          <button class="btn btn-secondary" onclick="prevScreen()">Back</button>
+          <button class="btn btn-primary" id="ai-continue" onclick="nextScreen(4)" disabled>Continue</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Screen 4: Done -->
+    <div id="screen-4" class="screen">
+      <div class="screen-content">
+        <div class="success-icon">🎉</div>
+        <h1>You're All Set!</h1>
+        <p class="subtitle">OpenClaw is starting...</p>
+        
+        <div class="success-message">
+          <p>Your AI assistant will message you shortly on <span id="chosen-channel">WhatsApp</span>.</p>
+          <p>Look for the <strong>🥒 menu bar icon</strong> to check status anytime.</p>
+        </div>
+        
+        <div class="progress-bar">
+          <div class="progress-fill"></div>
+        </div>
+        
+        <div id="setup-status" class="status-text">Initializing...</div>
+        
+        <div class="button-row">
+          <button class="btn btn-primary" id="finish-btn" onclick="finishSetup()" disabled>Finish</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="wizard.js"></script>
+</body>
+</html>

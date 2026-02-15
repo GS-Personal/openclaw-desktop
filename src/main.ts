@@ -1,6 +1,8 @@
 import { app, Tray, Menu, BrowserWindow, nativeImage } from 'electron';
 import * as path from 'path';
 import { GatewayManager, GatewayStatus } from './gateway-manager';
+import { SetupWizard } from './setup-wizard';
+import { configExists } from './config-generator';
 
 /**
  * Main entry point for OpenClaw Desktop
@@ -10,13 +12,47 @@ import { GatewayManager, GatewayStatus } from './gateway-manager';
 let tray: Tray | null = null;
 let logWindow: BrowserWindow | null = null;
 let gatewayManager: GatewayManager;
+let setupWizard: SetupWizard;
 
-// Prevent app from showing in dock on macOS
+// Prevent app from showing in dock on macOS (will be re-enabled during setup)
 if (process.platform === 'darwin') {
   app.dock.hide();
 }
 
 app.whenReady().then(() => {
+  // Check if config exists
+  if (!configExists()) {
+    // First run - show setup wizard
+    showSetupWizard();
+  } else {
+    // Config exists - start normally
+    startNormal();
+  }
+});
+
+/**
+ * Show setup wizard for first-run experience
+ */
+function showSetupWizard() {
+  // Show app in dock during setup
+  if (process.platform === 'darwin') {
+    app.dock.show();
+  }
+  
+  setupWizard = new SetupWizard();
+  setupWizard.show(() => {
+    // Setup complete, hide dock and start normal flow
+    if (process.platform === 'darwin') {
+      app.dock.hide();
+    }
+    startNormal();
+  });
+}
+
+/**
+ * Start normal operation (post-setup)
+ */
+function startNormal() {
   createTray();
   
   // Initialize and start gateway
@@ -29,7 +65,7 @@ app.whenReady().then(() => {
   
   // Start the gateway process
   gatewayManager.start();
-});
+}
 
 /**
  * Create the menu bar tray icon with pickle emoji

@@ -18,7 +18,7 @@ The app runs as a menu bar application with no visible window, managing the Open
 
 ## Features
 
-### ✅ M1: Electron Skeleton (Current)
+### ✅ M1: Electron Skeleton
 
 - **Menu bar app** with 🥒 pickle emoji tray icon
 - **Gateway process management**
@@ -31,14 +31,25 @@ The app runs as a menu bar application with no visible window, managing the Open
   - Restart Gateway
   - Quit OpenClaw
 
+### ✅ M2: Setup Wizard (Current)
+
+- **First-run detection** - Automatically shows wizard if no config exists
+- **4-screen setup flow:**
+  1. **Choose Channel** - WhatsApp or Telegram with visual card selection
+  2. **Channel Setup** - WhatsApp QR code or Telegram bot token input
+  3. **AI Provider** - Anthropic API key and model selection
+  4. **Completion** - Success animation and gateway startup
+- **Real-time validation** - Telegram token and API key format checking
+- **Config generation** - Automatic `~/.openclaw/config.yaml` creation
+- **Modern UI** - Clean gradient design with smooth animations
+- **Secure IPC** - Context isolation with preload bridge
+
 ### 🚧 Upcoming
 
-- Setup wizard for first-run configuration
-- WhatsApp QR code scanning
-- Telegram bot token input
-- Anthropic API key configuration
 - .dmg installer packaging
 - Code signing and notarization
+- WhatsApp Web.js integration (replace placeholder QR)
+- Auto-update mechanism
 
 ## Development
 
@@ -72,19 +83,43 @@ openclaw-desktop/
 ├── src/
 │   ├── main.ts              # Main Electron process
 │   ├── gateway-manager.ts   # Gateway subprocess management
-│   └── (setup wizard coming soon)
+│   ├── setup-wizard.ts      # Setup wizard window manager
+│   ├── setup-preload.ts     # Secure IPC bridge
+│   ├── config-generator.ts  # Config YAML generation
+│   └── setup/               # Wizard UI
+│       ├── index.html       # 4-screen wizard flow
+│       ├── styles.css       # Modern UI styling
+│       └── wizard.js        # Frontend logic
 ├── assets/
 │   └── (icons coming soon)
 ├── dist/                    # Compiled TypeScript output
 ├── package.json
 ├── tsconfig.json
-└── README.md
+├── README.md
+└── M2-DELIVERABLES.md       # M2 completion summary
 ```
 
 ### Testing
 
-After running `npm start`, you should see:
+**First Run (no config):**
+```bash
+# Remove config to trigger setup wizard
+rm ~/.openclaw/config.yaml
 
+# Run the app
+npm start
+```
+
+You should see:
+1. Setup wizard window appears automatically
+2. Complete the 4-screen setup flow
+3. Config is written to `~/.openclaw/config.yaml`
+4. Wizard closes, tray icon appears
+5. Gateway starts automatically
+
+**Subsequent Runs (config exists):**
+
+After running `npm start`, you should see:
 1. 🥒 Pickle emoji in your menu bar (top-right)
 2. Right-click the icon to see the menu
 3. Gateway process spawns automatically
@@ -149,16 +184,17 @@ The `GatewayManager` class handles:
 
 ## Roadmap
 
-### M1: Electron Skeleton ✅ (Current)
+### M1: Electron Skeleton ✅
 - Basic app structure
 - Tray icon and menu
 - Gateway process management
 
-### M2: Setup Wizard 🚧 (Next)
+### M2: Setup Wizard ✅ (Current)
 - First-run configuration UI
-- WhatsApp QR scanning
-- Telegram bot setup
-- API key input
+- WhatsApp QR generation (placeholder)
+- Telegram bot token validation
+- API key input and model selection
+- Config generation and directory setup
 
 ### M3: Packaging 📦 (Future)
 - .dmg installer creation
@@ -189,4 +225,4 @@ For issues or questions, contact the development team.
 
 ---
 
-**Status:** M1 Complete - Basic Electron skeleton with gateway management working
+**Status:** M2 Complete - Setup wizard fully functional, ready for packaging (M3)
