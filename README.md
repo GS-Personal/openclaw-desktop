@@ -52,7 +52,7 @@ The app runs as a menu bar application with no visible window, managing the Open
 
 ```bash
 # Clone the repository
-git clone https://github.com/gauravsinghal/openclaw-desktop.git
+git clone https://github.com/gauravsinghal1/openclaw-desktop.git
 cd openclaw-desktop
 
 # Install dependencies
@@ -185,7 +185,7 @@ Proprietary - All Rights Reserved
 
 ## Support
 
-For issues or questions, contact: [your-email@example.com]
+For issues or questions, contact the development team.
 
 ---
 
